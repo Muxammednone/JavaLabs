@@ -1,7 +1,5 @@
 package functions.points;
 
-import functions.points.FunctionPoint;
-
 import java.io.Serial;
 import java.util.Objects;
 
@@ -36,14 +34,17 @@ public class FunctionPointString extends FunctionPoint {
 
     @Override
     public String toString() {
-        return s;
+        return "(" + getX() + ", " + getY() + ")" + " " + s;
     }
 
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
-        if (!(obj instanceof FunctionPointString point)) return false;
-        return point.getX() == this.getX() && point.getY() == this.getX() && this.getS().equals(point.getS());
+        if (obj == null || obj.getClass() != getClass()) return false;
+        var point = (FunctionPointString) obj;
+        return point.getX() == getX()
+                && point.getY() == getY()
+                && Objects.equals(point.getS(), getS());
     }
 
     @Override
@@ -52,7 +53,7 @@ public class FunctionPointString extends FunctionPoint {
     }
 
     @Override
-    public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+    public FunctionPointString clone() throws CloneNotSupportedException {
+        return (FunctionPointString) super.clone();
     }
 }

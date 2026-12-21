@@ -228,7 +228,7 @@ public class ArrayTabulatedFunction<T extends FunctionPoint> implements Tabulate
     public int hashCode() {
         int result = len;
         for (int i = 0; i < len; i++) {
-            result ^= points[i].hashCode();
+            result = 31 * result + points[i].hashCode();
         }
         return result;
     }

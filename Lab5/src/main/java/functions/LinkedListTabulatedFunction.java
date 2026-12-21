@@ -294,9 +294,9 @@ public class LinkedListTabulatedFunction<T extends FunctionPoint> implements Tab
     public String toString() {
         StringBuilder result = new StringBuilder("{");
         for (int i = 0; i< getPointsCount() - 1; i++){
-            result.append(getNodeByIndex(i).point.toString()).append(", ");
+            result.append(getNodeByIndex(i).point).append(", ");
         }
-        result.append(getNodeByIndex(getPointsCount() - 1).point.toString()).append("}");
+        result.append(getNodeByIndex(getPointsCount() - 1).point).append("}");
         return result.toString();
     }
 
@@ -324,7 +324,7 @@ public class LinkedListTabulatedFunction<T extends FunctionPoint> implements Tab
     public int hashCode() {
         int result = len;
         for (int i = 0; i < len; i++){
-            result ^= getNodeByIndex(i).point.hashCode();
+            result = 31 * result + getNodeByIndex(i).point.hashCode();
         }
 
         return result;

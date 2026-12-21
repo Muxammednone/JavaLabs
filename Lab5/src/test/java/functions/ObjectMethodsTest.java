@@ -131,10 +131,46 @@ public class ObjectMethodsTest {
 
         assertNotEquals(array, arrayCopy);
         assertNotEquals(list, listCopy);
+        assertNotEquals(oldArrayHash, array.hashCode());
+        assertNotEquals(oldListHash, list.hashCode());
 
         // Одинаковые изменения сохраняют равенство и одинаковые хеши.
         assertEquals(array, list);
         assertEquals(array.hashCode(), list.hashCode());
+    }
+
+    @Test
+    void hashCodeIncludesPointCount() {
+        var arrayWithZeroPoint = new ArrayTabulatedFunction<>(
+                -1, 1,
+                new double[]{1, 0, 1},
+                FunctionPointFactory.INSTANCE
+        );
+        var arrayWithoutZeroPoint = new ArrayTabulatedFunction<>(
+                -1, 1,
+                new double[]{1, 1},
+                FunctionPointFactory.INSTANCE
+        );
+        var listWithZeroPoint = new LinkedListTabulatedFunction<>(
+                -1, 1,
+                new double[]{1, 0, 1},
+                FunctionPointFactory.INSTANCE
+        );
+        var listWithoutZeroPoint = new LinkedListTabulatedFunction<>(
+                -1, 1,
+                new double[]{1, 1},
+                FunctionPointFactory.INSTANCE
+        );
+
+        assertNotEquals(arrayWithZeroPoint, arrayWithoutZeroPoint);
+        assertNotEquals(listWithZeroPoint, listWithoutZeroPoint);
+        assertNotEquals(arrayWithZeroPoint.hashCode(), arrayWithoutZeroPoint.hashCode());
+        assertNotEquals(listWithZeroPoint.hashCode(), listWithoutZeroPoint.hashCode());
+
+        assertEquals(arrayWithZeroPoint, listWithZeroPoint);
+        assertEquals(arrayWithZeroPoint.hashCode(), listWithZeroPoint.hashCode());
+        assertEquals(arrayWithoutZeroPoint, listWithoutZeroPoint);
+        assertEquals(arrayWithoutZeroPoint.hashCode(), listWithoutZeroPoint.hashCode());
     }
 
     @Test

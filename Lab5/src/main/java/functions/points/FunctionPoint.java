@@ -48,7 +48,8 @@ public class FunctionPoint implements Serializable, Cloneable{
     @Override
     public boolean equals(Object obj) {
         if (this == obj) return true;
-        if (!(obj instanceof FunctionPoint point)) return false;
+        if (obj == null || obj.getClass() != getClass()) return false;
+        var point = (FunctionPoint) obj;
         return point.x == this.x && point.y == this.y;
     }
 
@@ -63,11 +64,11 @@ public class FunctionPoint implements Serializable, Cloneable{
         int yLow = (int) (yBits & 0xFFFFFFFFL);
         int yHigh = (int) (yBits >>> 32);
 
-        return xLow ^ xHigh ^ yLow ^ yHigh;
+        return 31 * (xLow ^ xHigh) + yLow ^ yHigh;
     }
 
     @Override
-    public Object clone() throws CloneNotSupportedException {
-        return super.clone();
+    public FunctionPoint clone() throws CloneNotSupportedException {
+        return (FunctionPoint) super.clone();
     }
 }
